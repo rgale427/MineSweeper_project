@@ -1,8 +1,17 @@
 #include <iostream>
-#include "MineSweeperGame.h"
+//#include "MineSweeperGame.h"
+
 int main()
 {
-    MineSweeperGame playGame();
+  //  MineSweeperGame playGame();
+
+
+
+
+
+
+
+
 
     return 0;
 }

@@ -4,6 +4,7 @@
 
 #ifndef MINESWEEPER_PROJECT_MINESWEEPERGAME_H
 #define MINESWEEPER_PROJECT_MINESWEEPERGAME_H
+#include <iostream>
 #include "Board.h"
 
 class MineSweeperGame
@@ -17,6 +18,7 @@ private:
 public:
     void MinesweeperGame();
     void playGame();
+    void displayRules();
     char getPlayerChoice();
     void updateScore();
     bool checkGameOver();

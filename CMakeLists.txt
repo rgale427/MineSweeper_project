@@ -9,4 +9,12 @@ add_executable(MineSweeper_project main.cpp
         Board.cpp
         Board.h
         Cell.cpp
-        Cell.h)
+        Cell.h
+        basicGame.cpp
+        basicGame.h
+        EasyMode.cpp
+        EasyMode.h
+        NormalMode.cpp
+        NormalMode.h
+        HardMode.cpp
+        HardMode.h)

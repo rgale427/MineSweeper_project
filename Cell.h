@@ -10,6 +10,8 @@ class Cell
 {
 private:
     bool m_isMine;
+    int m_adjacentMines;
+    bool m_revealedMines;
     bool m_isFlagged;
     char m_value;
 public:

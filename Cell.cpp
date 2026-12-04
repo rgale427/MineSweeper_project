@@ -6,9 +6,11 @@
 Cell::Cell()
 {
 
+
 }
 void Cell::reveal()
 {
+
 
 }
 bool Cell::containsMine()

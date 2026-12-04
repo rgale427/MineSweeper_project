@@ -4,7 +4,8 @@
 
 #ifndef MINESWEEPER_PROJECT_BOARD_H
 #define MINESWEEPER_PROJECT_BOARD_H
-
+#include "Cell.h"
+#include <vector>
 
 class Board
 {
@@ -12,9 +13,10 @@ class Board
     int m_rows;
     int m_cols;
     int m_totalMines;
+    //Cell m_cells[ROWS][COLS];
     public:
     Board();
-    void createBoard();
+    void createBoard(int rows, int cols);
     void placeMines();
     void displayBoard();
 };
