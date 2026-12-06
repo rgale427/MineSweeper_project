@@ -4,17 +4,12 @@
 
 #ifndef MINESWEEPER_PROJECT_EASYMODE_H
 #define MINESWEEPER_PROJECT_EASYMODE_H
-#include "basicGame.h"
+#include "MineSweeperGame.h"
 
-class EasyMode: public basicGame //9X9 grid, 10 mines
+class EasyMode: public MineSweeperGame //basicGame has been swapped out for MineSweeperGame, make these changes to the other two difficulty modes
 {
-private:
-
 public:
-    EasyMode();
-
-
-//    matrixSize();
+    void setupGame() override;
 };
 
 

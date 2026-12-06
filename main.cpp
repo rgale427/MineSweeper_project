@@ -3,6 +3,9 @@
 
 int main()
 {
+    //initialize game
+
+
   //  MineSweeperGame playGame();
 
 

@@ -9,20 +9,26 @@
 
 class MineSweeperGame
 {
-private:
+protected:
+//private:
     int m_score;
     int m_minesRemaining;
     bool m_gameOver;
     char m_choice;
     Board m_board;
 public:
-    void MinesweeperGame();
-    void playGame();
+    MineSweeperGame();
+  virtual void setupGame() = 0;
+    virtual void playGame();
+    //insert void flagCell(),clearCell()
     void displayRules();
-    char getPlayerChoice();
+    char getPlayerChoice(); //turn into pure difficulty mode
+    void playerTurn();
     void updateScore();
     bool checkGameOver();
     void displayScore();
+
+      virtual ~MineSweeperGame();
 };
 
 

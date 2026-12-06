@@ -6,12 +6,12 @@
 #define MINESWEEPER_PROJECT_NORMALMODE_H
 #include "basicGame.h"
 
-class NormalMode: public basicGame //16x16 grid, 40 mines
+class NormalMode: public basicGame //swap basicGame for MineSweeperGame
 {
 private:
 
     public:
-    NormalMode();
+    void setupGame() override;
 
 
     //matrixSize();

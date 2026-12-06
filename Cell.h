@@ -8,16 +8,22 @@
 
 class Cell
 {
-private:
+//private:
+protected:
     bool m_isMine;
     int m_adjacentMines;
-    bool m_revealedMines;
+    bool m_revealed;
     bool m_isFlagged;
     char m_value;
 public:
-Cell();
-void reveal();
-bool containsMine();
+Cell(); // check
+void reveal(); //check
+bool containsMine(); //check
+    void setMine(bool mine);
+    void setAdjacentMines(int count);
+    bool isRevealed();
+    bool isFlagged();
+    int getAdjacentMines();
 };
 
 

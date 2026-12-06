@@ -6,12 +6,12 @@
 #define MINESWEEPER_PROJECT_HARDMODE_H
 #include "basicGame.h"
 
-class HardMode: public basicGame //16x30 grid, 99 mines
+class HardMode: public basicGame //swap basicGame for MineSweeperGame
 {
 private:
 
 public:
-    HardMode();
+    void setupGame() override;
 
 
 

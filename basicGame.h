@@ -5,15 +5,24 @@
 #ifndef MINESWEEPER_PROJECT_BASICGAME_H
 #define MINESWEEPER_PROJECT_BASICGAME_H
 
+
+
+//_________________
+//No longer needed, can be disposed of, has been replaced with the MineSweeperGame.h/.cpp
+//_________________
+
 //abstraction
 class basicGame //allows Easy, normal, and hard modes to manipulate the size of the grid and how many mines there are
 {
 protected:
+int m_amountOfMines;
 //variables to determine
  public:
 virtual ~basicGame();
  basicGame();
-
+virtual double rows;
+ virtual double columns;
+ virtual int mines;
 
  //figure out matrixSize() code that the other three classes attached to this file for the grid (Determines the rows, columns, and mines
  //matrixSize()=0;
