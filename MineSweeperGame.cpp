@@ -16,7 +16,19 @@ void MineSweeperGame::playGame()
 displayRules();
 getPlayerChoice(); //<---------------------------------------------------the difficulty slider
     //while loop with (!checkGameOver()) and m_board.displayBoard();, playerTurn();, and updateScore();
+    while (!checkGameOver()) {
+        m_board.displayBoard();
+        playerTurn();
+        updateScore();
+    }
     displayScore();
+    m_board.displayBoard();
+    if (m_gameOver){
+        std::cout << "You Hit a mine! Game Over!" << std::endl;
+    }
+    else if (m_minesRemaining == 0) {
+        std::cout << "You Win!" << std::endl;
+    }
 }
 void MineSweeperGame::displayRules()
 {
@@ -31,28 +43,53 @@ char MineSweeperGame::getPlayerChoice() //difficulty setting
 //enables connection between this, Board, and Cell classes with the basicGame group classes via loop of the input below
    //char choice
     std::cin >> m_choice;
+    // makes sure player has a valid choice between games - KG
+    while (m_choice != '1' && m_choice != '2' && m_choice != '3') {
+        std::cout << "Invalid choice! Try Again.";
+        std::cin >> m_choice;
+    }
 //return choice;
-
+return m_choice;
 }
 void MineSweeperGame::playerTurn(){
+    char action;
+    int row;
+    int col;
 //gameplay- change m_choice to action or something like that
 //Player choice of flagging a mine or clearing a cell
 std::cout<< "Would you like to flag or clear? (F/C)" << std::endl;
-std::cin >> m_choice; //<----------------------------------------------------- Change to action
+std::cin >> action; //<----------------------------------------------------- Change to action - changed KG
 // F = flag, C = clear
-if (m_choice == 'F' || m_choice == 'f') //<----------------------------------------------------- change to action
+if (action == 'F' || action == 'f') //<----------------------------------------------------- change to action - changed KG
 {
-    std::cout<< "Insert coordinate: ";
-std::cin >> m_choice ;//<-----------------------------------------------------change to action
+    std::cout << "Enter row and column: ";
+    std::cin >> row >> col;
+    // checks for valid coordinate
+    if (!m_board.isValidCoordinate(row, col)) {
+        std::cout << "Invalid coordinate! Try Again." << std::endl;
+        return;
+    }
+    correctFlag = m_board.flagCell(row, col);
+
+    /*std::cout<< "Insert coordinate: ";
+std::cin >> action ;//<-----------------------------------------------------change to action - changed KG*/
     //another if else if else statement to catch any incorrect inputs
     //update score
 }
 //if player chooses flag option, flag a cell that (might) have a mine
-else if (m_choice == 'C' || m_choice == 'c')//<-----------------------------------------------------change to action
+else if (action == 'C' || action == 'c')//<-----------------------------------------------------change to action - changed KG
 {
     //if player chooses to clear a cell (at the risk of setting off a mine)
-std::cout<< "Insert coordinate: ";
-std::cin >> m_choice ;//<-----------------------------------------------------change to action
+/*std::cout<< "Insert coordinate: ";
+std::cin >> m_choice ;//<-----------------------------------------------------change to action*/
+    std::cout << "Enter row and column: ";
+    std::cin >> row >> col;
+    // check for valid coordinate
+    if (!m_board.isValidCoordinate(row, col)) {
+        std::cout << "Invalid coordinate! Try Again." << std::endl;
+        return;
+    }
+    m_gameOver = m_board.clearCell(row, col);
     //another if else if else statement to catch any incorrect inputs
 //if else statement:
     //if (cell=isMine){gameOver = true}
@@ -68,11 +105,13 @@ void MineSweeperGame::updateScore()
     if (correctFlag)
     {
         m_score += 1;
+        m_minesRemaining --;
+        correctFlag = false;
     }
 }
 bool MineSweeperGame::checkGameOver()
 {
-if (mineTriggered)
+if (m_gameOver) // declared in our header file
 {
     return true;
 }

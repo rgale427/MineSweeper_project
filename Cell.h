@@ -24,6 +24,7 @@ bool containsMine(); //check
     bool isRevealed();
     bool isFlagged();
     int getAdjacentMines();
+    void setFlagged(bool flagged); // allows the player to flag a cell - KG
 };
 
 

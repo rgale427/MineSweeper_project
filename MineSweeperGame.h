@@ -14,6 +14,7 @@ protected:
     int m_score;
     int m_minesRemaining;
     bool m_gameOver;
+    bool correctFlag = false; // tracks if a mine was correctly flagged
     char m_choice;
     Board m_board;
 public:

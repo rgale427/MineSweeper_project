@@ -39,3 +39,6 @@ int Cell::getAdjacentMines()
 {
     return m_adjacentMines;
 }
+void Cell::setFlagged(bool flagged) {
+    m_isFlagged = flagged;
+}

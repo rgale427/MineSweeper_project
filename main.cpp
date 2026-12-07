@@ -1,9 +1,14 @@
+#include "MineSweeperGame.h"
+#include "EasyMode.h"
 #include <iostream>
-//#include "MineSweeperGame.h"
+
 
 int main()
 {
     //initialize game
+    EasyMode game;
+    game.setupGame();
+    game.playGame();
 
 
   //  MineSweeperGame playGame();

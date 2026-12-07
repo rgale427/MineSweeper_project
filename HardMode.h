@@ -6,7 +6,9 @@
 #define MINESWEEPER_PROJECT_HARDMODE_H
 #include "basicGame.h"
 
-class HardMode: public basicGame //swap basicGame for MineSweeperGame
+#include "MineSweeperGame.h"
+
+class HardMode: public MineSweeperGame //swap basicGame for MineSweeperGame - done KG
 {
 private:
 

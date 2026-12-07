@@ -20,9 +20,9 @@ int m_amountOfMines;
  public:
 virtual ~basicGame();
  basicGame();
-virtual double rows;
- virtual double columns;
- virtual int mines;
+int rows; // when i removed the virtual in front of these the errors went away - KG
+int columns;
+ int mines;
 
  //figure out matrixSize() code that the other three classes attached to this file for the grid (Determines the rows, columns, and mines
  //matrixSize()=0;

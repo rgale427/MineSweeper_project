@@ -5,8 +5,8 @@
 #ifndef MINESWEEPER_PROJECT_NORMALMODE_H
 #define MINESWEEPER_PROJECT_NORMALMODE_H
 #include "basicGame.h"
-
-class NormalMode: public basicGame //swap basicGame for MineSweeperGame
+#include "MineSweeperGame.h"
+class NormalMode: public MineSweeperGame //swap basicGame for MineSweeperGame - Done KG
 {
 private:
 
