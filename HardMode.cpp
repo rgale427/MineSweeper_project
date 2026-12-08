@@ -9,6 +9,9 @@ void HardMode::setupGame()
 {
     m_board.createBoard(16, 30);
     m_minesRemaining = 99;
+    m_board.setTotalMines(99);
+    m_board.placeMines();
+    m_board.calculateAdjacentMines();
 }
 
 

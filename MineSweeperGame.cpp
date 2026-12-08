@@ -13,8 +13,8 @@ m_score = 0;
 MineSweeperGame::~MineSweeperGame(){}
 void MineSweeperGame::playGame()
 {
-displayRules();
-getPlayerChoice(); //<---------------------------------------------------the difficulty slider
+//displayRules();
+//getPlayerChoice(); //<---------------------------------------------------the difficulty slider
     //while loop with (!checkGameOver()) and m_board.displayBoard();, playerTurn();, and updateScore();
     while (!checkGameOver()) {
         m_board.displayBoard();
@@ -39,17 +39,18 @@ void MineSweeperGame::displayRules()
 }
 char MineSweeperGame::getPlayerChoice() //difficulty setting
 {
-     std::cout<< "Select difficulty: \n1)Easy \n2)Normal\n 3)Hard" << std::endl;
+    char choice;
+     std::cout<< "Select difficulty: \n1)Easy \n2)Normal \n3)Hard" << std::endl;
 //enables connection between this, Board, and Cell classes with the basicGame group classes via loop of the input below
    //char choice
-    std::cin >> m_choice;
+    std::cin >> choice;
     // makes sure player has a valid choice between games - KG
-    while (m_choice != '1' && m_choice != '2' && m_choice != '3') {
+    while (choice != '1' && choice != '2' && choice != '3') {
         std::cout << "Invalid choice! Try Again.";
-        std::cin >> m_choice;
+        std::cin >> choice;
     }
 //return choice;
-return m_choice;
+return choice;
 }
 void MineSweeperGame::playerTurn(){
     char action;

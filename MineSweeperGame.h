@@ -22,8 +22,8 @@ public:
   virtual void setupGame() = 0;
     virtual void playGame();
     //insert void flagCell(),clearCell()
-    void displayRules();
-    char getPlayerChoice(); //turn into pure difficulty mode
+    static void displayRules();
+    static char getPlayerChoice(); //turn into pure difficulty mode
     void playerTurn();
     void updateScore();
     bool checkGameOver();

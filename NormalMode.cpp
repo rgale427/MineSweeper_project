@@ -8,6 +8,8 @@ void NormalMode::setupGame()
 {
     m_board.createBoard(16, 16);
     m_minesRemaining = 40;
+    m_board.placeMines();
+    m_board.calculateAdjacentMines();
 }
 
 
