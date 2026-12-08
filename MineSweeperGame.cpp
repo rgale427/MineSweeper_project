@@ -63,8 +63,10 @@ std::cin >> action; //<----------------------------------------------------- Cha
 // F = flag, C = clear
 if (action == 'F' || action == 'f') //<----------------------------------------------------- change to action - changed KG
 {
-    std::cout << "Enter row and column: ";
-    std::cin >> row >> col;
+    std::cout << "Enter row: ";
+    std::cin >> row;
+    std::cout << "\nEnter column: ";
+    std::cin >> col;
     // checks for valid coordinate
     if (!m_board.isValidCoordinate(row, col)) {
         std::cout << "Invalid coordinate! Try Again." << std::endl;
@@ -83,8 +85,11 @@ else if (action == 'C' || action == 'c')//<-------------------------------------
     //if player chooses to clear a cell (at the risk of setting off a mine)
 /*std::cout<< "Insert coordinate: ";
 std::cin >> m_choice ;//<-----------------------------------------------------change to action*/
-    std::cout << "Enter row and column: ";
-    std::cin >> row >> col;
+    std::cout << "Enter row: ";
+    std::cin >> row;
+    std::cout << "\nEnter column: ";
+    std::cin >> col;
+
     // check for valid coordinate
     if (!m_board.isValidCoordinate(row, col)) {
         std::cout << "Invalid coordinate! Try Again." << std::endl;
